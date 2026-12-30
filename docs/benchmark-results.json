@@ -1,0 +1,43 @@
+{
+  "model": "/usr/local/hailo/resources/models/hailo10h/Whisper-Base.hef",
+  "initialization_seconds": 1.2331673369990312,
+  "first_inference": {
+    "path": "tests/fixtures/reference.wav",
+    "audio_seconds": 5.6363125,
+    "inference_seconds": 0.6043109800011734,
+    "real_time_factor": 0.10721743693259972,
+    "transcript": " The quick round fox jump over the lazy dog. Game and disoperational."
+  },
+  "warm_count": 10,
+  "warm_median_seconds": 0.5986572349993367,
+  "warm_p95_seconds": 0.6013837930004229,
+  "warm_median_rtf": 0.10621434404131011,
+  "short": {
+    "path": "tests/fixtures/short.wav",
+    "audio_seconds": 1.9844375,
+    "inference_seconds": 0.3150410230009584,
+    "real_time_factor": 0.15875583030504029,
+    "transcript": " game and is operational."
+  },
+  "near_ten": {
+    "path": "tests/fixtures/near_ten.wav",
+    "audio_seconds": 9.19025,
+    "inference_seconds": 0.7649196929996833,
+    "real_time_factor": 0.08323165234892231,
+    "transcript": " The quick round fox jump over the lazy dog. Game and operational and the transcription service is ready"
+  },
+  "longer": {
+    "path": "tests/fixtures/longer.wav",
+    "audio_seconds": 19.754125,
+    "inference_seconds": 1.8944442520005396,
+    "real_time_factor": 0.09590119795235373,
+    "transcript": " The quick brown fox jump over the lazy dog. Game and his operational. Speed recognition on the Alo accelerator, must remain persistent across request. The service listens on the game engine network and returns real transcripts Thank you for watching."
+  },
+  "rss_kb_before": 49920,
+  "rss_kb_loaded": 63360,
+  "rss_kb_after": 64160,
+  "cpu_seconds": 0.1200000000000001,
+  "wall_seconds": 10.830543628002488,
+  "cpu_utilization": 0.011079776244078719,
+  "reference_duration_seconds": 5.6363125
+}

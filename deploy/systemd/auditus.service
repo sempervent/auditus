@@ -1,0 +1,42 @@
+[Unit]
+Description=AUDITUS Hailo Whisper transcription service
+Documentation=file:///home/sempervent/src/auditus/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sempervent
+Group=sempervent
+WorkingDirectory=/home/sempervent/src/auditus
+Environment=PYTHONUNBUFFERED=1
+Environment=AUDITUS_CONFIG=/etc/auditus/auditus.toml
+EnvironmentFile=-/etc/auditus/auditus.env
+ExecStart=/home/sempervent/src/auditus/.venv/bin/python -m auditus --config /etc/auditus/auditus.toml serve
+Restart=on-failure
+RestartSec=3
+TimeoutStartSec=60
+TimeoutStopSec=70
+KillSignal=SIGTERM
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=auditus
+
+# Least privilege. /dev/hailo0 is mode 0666 via 51-hailo-udev.rules.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictRealtime=yes
+ReadWritePaths=/home/sempervent/src/auditus
+ReadOnlyPaths=/usr/local/hailo /etc/auditus
+# PrivateDevices=yes would hide the accelerator and must not be enabled.
+DeviceAllow=/dev/hailo0 rw
+
+[Install]
+WantedBy=multi-user.target

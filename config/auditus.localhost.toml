@@ -1,0 +1,17 @@
+# Unauthenticated localhost testing only.
+
+[server]
+host = "127.0.0.1"
+port = 8001
+
+[model]
+id = "whisper-base"
+path = "/usr/local/hailo/resources/models/hailo10h/Whisper-Base.hef"
+language = "en"
+
+[inference]
+backend = "hailo"
+
+[security]
+require_token = false
+allow_unauthenticated_localhost = true

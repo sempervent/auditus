@@ -1,0 +1,59 @@
+[project]
+name = "auditus"
+version = "0.1.0-alpha.1"
+description = "Persistent Hailo-10H Whisper transcription service for Gamehendge"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.170.4",
+    "httpx>=0.29.0",
+    "numpy>=2.6.0",
+    "prometheus-client>=0.27.0",
+    "pydantic-settings>=2.16.4",
+    "python-multipart>=0.0.37",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+auditus = "auditus:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+    "ty>=1.5.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "hardware: tests that require the physical Hailo accelerator",
+]
+addopts = "-m 'not hardware'"
+
+[tool.coverage.run]
+branch = true
+source = ["auditus"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+skip_covered = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests", "scripts"]
+extend-exclude = ["docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+
+[tool.ty]
+environment = { python-version = "3.13" }

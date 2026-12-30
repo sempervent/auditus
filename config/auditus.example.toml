@@ -1,0 +1,42 @@
+# Copy to /etc/auditus/auditus.toml for a deployment.
+# Set server.host to the intended bind address. Use 127.0.0.1 for local-only
+# access. A non-localhost bind requires a bearer token.
+# Provide the token through AUDITUS_TOKEN or security.token_file.
+# Do not commit real credentials.
+
+[server]
+host = "127.0.0.1"
+port = 8001
+
+[model]
+id = "whisper-base"
+path = "/usr/local/hailo/resources/models/hailo10h/Whisper-Base.hef"
+language = "en"
+
+[audio]
+sample_rate = 16000
+channels = 1
+sample_width = 2
+max_duration_seconds = 30
+max_upload_bytes = 2097152
+allow_conversion = false
+
+[inference]
+backend = "hailo"
+max_pending_requests = 2
+request_timeout_seconds = 60
+native_timeout_ms = 60000
+shutdown_timeout_seconds = 70
+
+[privacy]
+retain_audio = false
+retain_transcripts = false
+
+[security]
+require_token = true
+allow_unauthenticated_localhost = true
+# token_file = "/etc/auditus/token"
+
+[logging]
+level = "INFO"
+include_transcripts = false
